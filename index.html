@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PWLPHVZQ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5C35NNMF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>مسلم | رفيقك للقرآن والذكر والصلاة</title>
@@ -77,6 +78,10 @@
 
     * {
       box-sizing: border-box;
+    }
+
+    .app-view.hidden {
+      display: none !important;
     }
 
     body {
@@ -197,7 +202,6 @@
       text-rendering: optimizeLegibility;
     }
 
-    /* ضبط صندوق الآيات على الشاشات الصغيرة دون ضغط النص */
     #readerVersesBox {
       padding: 14px;
       min-height: 120px;
@@ -733,7 +737,7 @@
 
     let appState = {
       lang: "ar",
-      isDayMode: false, // الافتراضي: وضع ليلي (ليل)
+      isDayMode: false,
       city: "القاهرة",
       country: "مصر",
       cityOffsetMinutes: 0,
