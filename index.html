@@ -309,10 +309,10 @@
           </h2>
           <select id="reciterSelect" onchange="onReciterUpdated()" class="surface-input px-3 py-1.5 rounded-xl text-xs font-bold">
             <option value="ar.alafasy">مشاري العفاسي</option>
-            <option value="ar.abdulbasitmurattal">عبد الباسط (مرتل)</option>
+          
             <option value="ar.mahermuaiqly">ماهر المعيقلي</option>
-            <option value="ar.minshawi">المنشاوي</option>
-            <option value="ar.husary">الحصري</option>
+
+            <option value="ar.yassereldosary">ياسر الدوسري</option>
           </select>
         </div>
 
@@ -957,11 +957,36 @@
     }
 
     function attachSurahAudio(num) {
-      const reciter = document.getElementById("reciterSelect")?.value || "ar.alafasy";
-      const audio = document.getElementById("quranAudioEl");
-      if (audio) {
-        audio.src = `https://cdn.islamic.network/quran/audio-surah/128/${reciter}/${num}.mp3`;
-      }
+  const reciterEl = document.getElementById("reciterSelect");
+  const reciter = reciterEl?.value || "ar.mahermuaiqly";
+  const audio = document.getElementById("quranAudioEl");
+  if (!audio) return;
+
+  const paddedNum = String(num).padStart(3, "0");
+
+  const sources = [
+    `https://cdn.islamic.network/quran/audio-surah/128/${reciter}/${num}.mp3`,
+    `https://server12.mp3quran.net/maher/${paddedNum}.mp3`,
+    `https://cdn.islamic.network/quran/audio-surah/128/ar.mahermuaiqly/${num}.mp3`,
+    `https://server11.mp3quran.net/yasser/${paddedNum}.mp3`,
+    `https://cdn.islamic.network/quran/audio-surah/128/ar.yassereldosary/${num}.mp3`,
+    `https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${num}.mp3`
+  ];
+
+  let idx = 0;
+  audio.onerror = () => {
+    idx += 1;
+    if (idx < sources.length) {
+      audio.src = sources[idx];
+      audio.load();
+      audio.play().catch(() => {});
+    }
+  };
+
+  audio.src = sources[0];
+  audio.load();
+    }
+    
     }
 
     function onReciterUpdated() {
